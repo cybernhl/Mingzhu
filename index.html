@@ -77,7 +77,7 @@ details.long h3{margin:14px 0 6px;font-size:15px}details.long ol{margin:6px 0;pa
 <div id="compose"></div>
 </div>
 </section>
-<details class="long"><summary>詳細說明：四種模式與改進沿革（v1 → v18）</summary>
+<details class="long"><summary>詳細說明：四種模式與改進沿革（v1 → v19）</summary>
 <div style="margin-top:10px">
 
 <h3>1. 流程</h3>
@@ -88,7 +88,8 @@ details.long h3{margin:14px 0 6px;font-size:15px}details.long ol{margin:6px 0;pa
 <p>下面四種模式，字形全部真源自這套字庫引擎，不是系統字型，也不是拿點陣描邊冒充。差別只在攔截引擎的哪一層：</p>
 
 <h4>2.1 點陣模式</h4>
-<p>1990 年代 83KB 字庫程式（SCG.EXE）在 DOSBox 裡算出的 24×24 點陣。</p>
+<p>1990 年代明珠字庫程式，83KB，程式名 SCG.EXE。</p>
+<p>我們在 DOSBox 裡讓它逐字算，拿到 24×24 的點陣圖。</p>
 <p>這是最原始的樣子，放大會看到一格一格的點。</p>
 
 <h4>2.2 骨架向量模式</h4>
@@ -111,7 +112,7 @@ details.long h3{margin:14px 0 6px;font-size:15px}details.long ol{margin:6px 0;pa
 <li>马／语／鸡／个／会／师／归／达／边／妇／庆／业／严等簡體字，仍因舊代碼對不上而缺骨架。</li>
 </ol>
 
-<h3>4. 改進沿革（v1 → v18）</h3>
+<h3>4. 改進沿革（v1 → v19）</h3>
 <p>早期版本當時未正式編號，依交付順序回溯對應；v4 起為當時實際版號。</p>
 
 <h4>v1 — 初版</h4>
@@ -183,12 +184,15 @@ details.long h3{margin:14px 0 6px;font-size:15px}details.long ol{margin:6px 0;pa
 <h4>v17 — 說明分段編號</h4>
 <p>真向量說明拆編號小段，倉頡碼對照表移到前面當參考。</p>
 
-<h4>v18 — 詳細說明重寫（本版）</h4>
+<h4>v18 — 詳細說明重寫</h4>
 <p>「每個大字都不是系統字型」後面，分 1 點陣、2 骨架、3 忠實輪廓、4 真向量逐段講。</p>
 <p>改進沿革按 v1 → v18 順序逐版講，顯示碼修正回到 v10、332 審計回到 v12／v13，不再跳著出現。</p>
 
+<h4>v19 — 模式小窗文案白話重寫（本版）</h4>
+<p>四個模式的問號小窗，全部改白話、分點講，不再一整段擠在一起。</p>
+
 </div></details>
-<dialog id="modeInfo"><h3 id="modeInfoTitle" style="margin:0 0 8px"></h3><p id="modeInfoBody" style="margin:0 0 14px"></p><button class="btn" id="modeInfoClose">關閉</button></dialog>
+<dialog id="modeInfo"><h3 id="modeInfoTitle" style="margin:0 0 8px"></h3><div id="modeInfoBody" style="margin:0 0 14px"></div><button class="btn" id="modeInfoClose">關閉</button></dialog>
 
 <footer>
 字形來源：朱邦復《明珠中文小字庫》（朱邦復工作室公開下載）；「以上程式可任意使用，但切勿據以謀利」——朱邦復。本頁非商業研究展示，註明出處。
@@ -1453,16 +1457,40 @@ function setTab(free){
 document.getElementById('tabZy').onclick=()=>setTab(false);
 document.getElementById('tabFree').onclick=()=>{setTab(true);document.getElementById('freeText').focus();};
 const MODE_INFO={
-  bitmap:['點陣','1990 年代那套 83KB 字庫程式（SCG.EXE）在 DOSBox 裡算出的 24×24 點陣，是原字庫的真實樣子；上限 24×24，放大會看到格子。19,300 字有點陣字形，查無字形會標缺字（例：「黃」）。簡體無真點陣，顯示骨架並標示。'],
-  vector:['向量（骨架）','向量引擎 CGB.EXE 算字時產生的真筆畫指令流（DATBUF）攔截還原，任意放大不糊；但複合部件為外框近似、非忠實輪廓，粗細與襯線未還原。繁 16,779 字、簡 1,794 字有骨架，缺骨架退回點陣並標示。'],
-  outline:['忠實輪廓','同一引擎填實時的左右鋒值（BSL/BSR）重建出的 127 字框真實形狀邊界，粗細襯線齊全、逐字像素驗證；放大逾約 384px 見 127 格階梯，非無限真向量。繁 16,704 字、簡 1,791 字，缺輪廓退骨架／點陣並標示。'],
-  true:['真向量','橫／直／部分斜線／撇（ODYJ 參數子集）以原語參數即時生成真 path；點／提／捺／鉤／彎鉤／乙與未達標撇逐筆邊界曲線擬合真 path（IoU≥0.97 才嵌入，放大無階梯），兩者分開標示。未達標者退 127 span，每字標示參數／擬合／退 span 筆數。真 path 占呼叫數 99.99%。']
+  bitmap:['點陣模式',[
+    '1990 年代明珠字庫程式，83KB，程式名 SCG.EXE。',
+    '我們在 DOSBox 裡讓它逐字算，拿到 24×24 的點陣圖。',
+    '這是原字庫最原始的樣子。',
+    '放大會看到一格一格的點，因為它本來就只有 24×24。',
+    '19,300 字有點陣字形；查不到的字會標缺字，例如「黃」。',
+    '簡體字沒有真點陣，會改顯示骨架並標示，不拿繁體冒充。']],
+  vector:['骨架向量模式',[
+    '明珠字庫還有一個向量引擎，程式名 CGB.EXE。',
+    '它算字時會產生一串筆畫指令，我們把這串指令攔下來還原。',
+    '所以放大不糊，任意尺寸都能畫。',
+    '但複合部件只是外框近似，筆畫粗細和襯線不在裡面。',
+    '所以叫「骨架」，不是完整的字形輪廓。',
+    '繁體 16,779 字、簡體 1,794 字有骨架；沒有骨架的字退回點陣並標示。']],
+  outline:['忠實輪廓模式',[
+    '同一個向量引擎，把字填實時會算出每一列的左右邊界。',
+    '我們把這些邊界攔下來，拼回完整的字形輪廓。',
+    '粗細、襯線、撇捺尖尾都在，是引擎實際畫出來的形狀。',
+    '但它是在 127 的字框裡算的，放大超過約 384px 會看到階梯。',
+    '繁體 16,704 字、簡體 1,791 字有輪廓；沒有的退骨架或點陣並標示。']],
+  true:['真向量模式',[
+    '這是把引擎畫每一筆的方法，一筆一筆還原成真正的向量線條。',
+    '放大到 1024px 也不會有階梯。',
+    '其中一部分筆畫，形狀公式已經還原，給參數就能算出來，叫「參數生成」。',
+    '另一部分公式還沒還原，改用引擎邊界逐筆擬合，叫「邊界曲線擬合」。',
+    '這兩種在每個字下面分開標示，不混在一起講。',
+    '極少數未達標的筆畫退回舊方法顯示，也會標示。',
+    '真向量占全部筆畫呼叫的 99.99%。']]
 };
 const modeInfo=document.getElementById('modeInfo');
 document.querySelectorAll('.infoBtn').forEach(b=>{b.onclick=()=>{
   const [t,body]=MODE_INFO[b.dataset.info];
   document.getElementById('modeInfoTitle').textContent=t;
-  document.getElementById('modeInfoBody').textContent=body;
+  document.getElementById('modeInfoBody').innerHTML='<ol style="margin:0;padding-left:22px">'+body.map(x=>'<li style="margin:6px 0;line-height:1.7">'+x+'</li>').join('')+'</ol>';
   if(modeInfo.showModal)modeInfo.showModal(); else modeInfo.setAttribute('open','');
 };});
 document.getElementById('modeInfoClose').onclick=()=>modeInfo.close();
