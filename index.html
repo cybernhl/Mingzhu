@@ -33,19 +33,7 @@ footer{font-size:13px;color:#666;line-height:1.8;margin:18px 2px}
 <div class="chain">流程：<b>打注音 → 選字 → 查表換倉頡碼 → 朱邦復《明珠中文小字庫》生成字形</b>。<br>
 下面每個大字都不是系統字型：點陣模式是 1990 年代那套 83KB 字庫程式（SCG.EXE）在 DOSBox 裡算出的 24×24 點陣；向量（骨架）模式是向量引擎 CGB.EXE 算字時產生的真筆畫指令流，任意放大不糊，但複合部件為外框近似、非忠實輪廓；忠實輪廓模式是同一引擎填實時的左右鋒值重建出的 127 字框真實形狀邊界（粗細襯線齊全），放大逾約 384px 見階梯、非無限真向量；真向量（第三階段）模式把橫/直/部分斜線/撇（ODYJ 參數子集）原語以參數即時生成真 path，點/提/捺/鉤/彎鉤/乙與未達標撇逐筆邊界曲線擬合真 path（IoU≥0.97 才嵌入、無階梯），未達標者退 127 span 並標示每字比例。字集已擴到全集：以倉頡碼表全部 21,469 字逐字實測，19,300 字有點陣字形（其中漢字 19,262/20,910），16,779 字有骨架向量（v13：332字審計停用 75 字、救回 27 字重嵌後），另有簡體異形字 1,794 字骨架（有碼候選 2,767 字；v8 全面目視複核後：原通過集保留 1,550 字、全碼掃描救回集經逐字目視僅 241 字身分正確、chamfer>0.85 未目視 203 字再救回红/针/芗 3 字；汉/烧/厅/弯/妈/荣正確保留，话/银/驳/误/换/仅/凤/击等舊版錯字形已排除，绝不顯示錯字，马/语/鸡/个/会/师/归/达/边/妇/庆/业/严等仍舊碼對不上），查無字形會標缺字（例：「黃」）。<br><b>顯示碼修正（v10）</b>：繁體有 332 字「倉頡碼表/點陣碼」與 CGB 引擎實際選碼不同（例「底」碼表/點陣碼 IHPM 餵 CGB 會無限迴圈，引擎選碼為 IHVI；「者」碼表 JKA、引擎舊碼 QA 不在現代碼表），這 332 字雙標兩碼，餵引擎請用「引擎選碼」；其餘有骨架字單一顯示碼即兩者相同。無骨架字只標碼表/點陣碼，未保證可餵 CGB（符號/假名等 z 開頭碼實測多會掛死）。<br><b>332字身分審計（v12 審計、v13 整合）</b>：332 字逐字全目視（引擎形 vs SCG 點陣 vs 系統字型參考），正確 230 字、錯形 99 字、疑似 3 字。錯形主因：氐旁 29 字選碼 …hvi 生成「鬼」部件（如底 IHVI=廣+鬼，非底）、x 前綴 54 字多出止/此部件、其餘身分不符——文傳內碼對照表交叉核對證實 x/hvi 是碼表層重碼/異體標記，CGB 引擎卻把 x 當止部件、hvi 當鬼部件生成，碼表身分不等於引擎字形身分。其中 27 字已以正確碼重嵌四層字形（骨架/字框/真向量 27 字、忠實輪廓 26 字像素精確，崮輪廓差 5px 未達標退骨架標示），如双 EE、旨 PA 已正常顯示；其餘 75 字向量/輪廓/真向量全部停用、退點陣並標示，絕不顯示錯字形。覆蓋：繁骨架 16,779、繁輪廓 16,704、真向量總 18,573（繁 16,779＋簡 1,794）。</div>
 
-<section><h2>組字結果</h2>
-<div style="margin-bottom:10px">
-<button class="btn on" id="modeBitmap">點陣</button>
-<button class="btn" id="modeVector">向量（骨架）</button>
-<button class="btn" id="modeOutline">忠實輪廓</button>
-<button class="btn" id="modeTrue">真向量（第三階段）</button>
-<label>大小 <input type="range" id="size" min="48" max="1024" step="32" value="96"> <span id="sizeVal">96px</span></label>
-<button class="btn" id="clearBtn">清空</button>
-<button class="btn" id="backBtn">刪一字</button>
-</div>
-<div id="vecMsg" style="color:#b00;margin-bottom:8px"></div>
-<div id="compose"></div>
-</section>
+
 
 <section><h2>注音選字</h2>
 <div style="margin-bottom:8px"><button class="btn on" id="candTrad">繁體候選</button> <button class="btn" id="candSimp">簡體候選</button></div>
@@ -58,6 +46,20 @@ footer{font-size:13px;color:#666;line-height:1.8;margin:18px 2px}
 <section><h2>自由輸入整段文字</h2>
 <input id="freeText" placeholder="用系統注音輸入法打字或貼上整段文字，例：今天天氣很好">
 <button class="btn" id="freeBtn" style="margin-top:8px">整段轉成字庫字形</button>
+</section>
+
+<section id="resultSection"><h2>組字結果</h2>
+<div style="margin-bottom:10px">
+<button class="btn on" id="modeBitmap">點陣</button>
+<button class="btn" id="modeVector">向量（骨架）</button>
+<button class="btn" id="modeOutline">忠實輪廓</button>
+<button class="btn" id="modeTrue">真向量（第三階段）</button>
+<label>大小 <input type="range" id="size" min="48" max="1024" step="32" value="96"> <span id="sizeVal">96px</span></label>
+<button class="btn" id="clearBtn">清空</button>
+<button class="btn" id="backBtn">刪一字</button>
+</div>
+<div id="vecMsg" style="color:#b00;margin-bottom:8px"></div>
+<div id="compose"></div>
 </section>
 
 <footer>
@@ -1243,10 +1245,13 @@ document.getElementById('modeTrue').onclick=()=>setMode('true');
 document.getElementById('size').oninput=e=>{size=+e.target.value;document.getElementById('sizeVal').textContent=size+'px';render();};
 document.getElementById('clearBtn').onclick=()=>{chars=[];render();};
 document.getElementById('backBtn').onclick=()=>{chars.pop();render();};
+function scrollToResult(){document.getElementById('resultSection').scrollIntoView({behavior:'smooth',block:'start'});}
 document.getElementById('freeBtn').onclick=()=>{
   const t=document.getElementById('freeText').value.trim();
-  if(t){chars=[...t].filter(c=>!/\s/.test(c));render();}
+  if(t){chars=[...t].filter(c=>!/\s/.test(c));render();scrollToResult();}
+  else document.getElementById('freeText').focus();
 };
+document.getElementById('freeText').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('freeBtn').click();});
 // zhuyin pad
 const groups=[['聲母','ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ'],['介音','ㄧㄨㄩ'],['韻母','ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'],['聲調','ˊˇˋ˙']];
 const pad=document.getElementById('pad'), zyInput=document.getElementById('zyInput'), cands=document.getElementById('cands');
@@ -1277,7 +1282,7 @@ function showCands(){
     const hasG=candMode==='simp'?!!DATA_S[ch]:(DATA[ch]&&DATA[ch][2]);
     if(!hasG)b.className='noglyph';
     b.title=hasG?'有字庫字形':'字庫查無字形';
-    b.onclick=()=>{chars.push(ch);zyInput.value='';cands.innerHTML='';render();};
+    b.onclick=()=>{chars.push(ch);zyInput.value='';cands.innerHTML='';render();scrollToResult();};
     cands.appendChild(b);
   }
 }
