@@ -9,7 +9,7 @@ h1{font-size:21px;margin:6px 0 2px}
 .subtitle{margin:0 0 4px;color:#444;line-height:1.6}
 .tabs{display:flex;gap:8px;margin-bottom:10px}
 .tabs .btn{flex:1}
-#resultSection{position:sticky;bottom:0;background:#fff;border-top:2px solid #e3ddd0;margin-top:12px;padding-top:10px;max-height:54vh;overflow:auto;z-index:5;box-shadow:0 -6px 14px rgba(0,0,0,.06)}
+#resultSection{background:#fff;border-top:2px solid #e3ddd0;margin-top:12px;padding-top:10px;scroll-margin-top:12px}
 .modeRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
 .modeWrap{display:inline-flex;align-items:center;gap:2px}
 .infoBtn{width:26px;height:26px;border-radius:50%;border:1px solid #bbb;background:#faf6ea;cursor:pointer;font-size:14px;line-height:1;padding:0}
@@ -20,17 +20,19 @@ details.long summary{cursor:pointer;font-weight:600}
 .chain{background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px 14px;line-height:1.7}
 section{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px;margin-top:14px}
 h2{font-size:17px;margin:0 0 10px}
-#compose{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding-bottom:6px}
+#compose{display:flex;flex-wrap:wrap;gap:10px;min-height:48px;padding-bottom:6px}
 .card{text-align:center;border:1px solid #e3ddd0;border-radius:8px;padding:6px;background:#fffdf7}
 .card canvas{display:block;margin:0 auto;image-rendering:pixelated;background:#fff}
 .card .meta{font-size:13px;color:#555;margin-top:4px;line-height:1.5}
 .card .missing{color:#b00;font-weight:600}
-.pad{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.pad{margin:6px 0}
+.padGroup{display:flex;gap:6px;margin:6px 0;align-items:flex-start}
+.padBtns{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
 .pad button{font-size:18px;padding:6px 0;width:40px;border:1px solid #ccc;border-radius:8px;background:#fafafa;cursor:pointer}
 .pad button:active{background:#ffe9b8}
-.pad .grp{width:100%;font-size:13px;color:#777;margin-top:4px}
+.pad .grp{flex:0 0 68px;font-size:13px;color:#777;padding-top:10px;line-height:1.3}
 #zyInput{font-size:22px;padding:8px;width:180px;border:1px solid #bbb;border-radius:8px}
-#cands{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:44px}
+#cands{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:40px}
 #cands button{font-size:24px;padding:6px 12px;border:1px solid #c9b98a;border-radius:8px;background:#fff8e6;cursor:pointer}
 #cands button.noglyph{opacity:.45}
 .btn{font-size:16px;padding:8px 16px;border:1px solid #bbb;border-radius:8px;background:#fff;cursor:pointer}
@@ -40,6 +42,7 @@ label{font-size:15px}
 input[type=range]{width:220px;vertical-align:middle}
 details.long h3{margin:14px 0 6px;font-size:15px}details.long ol{margin:6px 0;padding-left:22px}details.long li{margin:4px 0}.ref{font-size:14px}footer{font-size:13px;color:#666;line-height:1.8;margin:18px 2px}
 .long h3{margin:22px 0 8px;font-size:17px}.long h4{margin:16px 0 6px;font-size:15px}.long p{margin:6px 0;line-height:1.75}.long li{margin:5px 0;line-height:1.75}
+@media (max-width:600px){main{padding:8px 8px 14px}section{padding:10px}.pad .grp{flex-basis:58px}.pad button{width:38px;height:40px;padding:4px 0}#zyInput{width:150px}input[type=range]{width:150px}.modeRow{gap:5px}}
 </style></head><body><main>
 <h1>注音打字，明珠小字庫組字</h1>
 <p class="subtitle">這是朱邦復老師的字庫，來自《明珠中文小字庫》系統移植：打注音選字、或輸入整段文字，查表換倉頡碼後由字庫生成字形。</p>
@@ -77,7 +80,7 @@ details.long h3{margin:14px 0 6px;font-size:15px}details.long ol{margin:6px 0;pa
 <div id="compose"></div>
 </div>
 </section>
-<details class="long"><summary>詳細說明：四種模式與改進沿革（v1 → v19）</summary>
+<details class="long"><summary>詳細說明：四種模式與改進沿革（v1 → v20）</summary>
 <div style="margin-top:10px">
 
 <h3>1. 流程</h3>
@@ -112,7 +115,7 @@ details.long h3{margin:14px 0 6px;font-size:15px}details.long ol{margin:6px 0;pa
 <li>马／语／鸡／个／会／师／归／达／边／妇／庆／业／严等簡體字，仍因舊代碼對不上而缺骨架。</li>
 </ol>
 
-<h3>4. 改進沿革（v1 → v19）</h3>
+<h3>4. 改進沿革（v1 → v20）</h3>
 <p>早期版本當時未正式編號，依交付順序回溯對應；v4 起為當時實際版號。</p>
 
 <h4>v1 — 初版</h4>
@@ -188,8 +191,12 @@ details.long h3{margin:14px 0 6px;font-size:15px}details.long ol{margin:6px 0;pa
 <p>「每個大字都不是系統字型」後面，分 1 點陣、2 骨架、3 忠實輪廓、4 真向量逐段講。</p>
 <p>改進沿革按 v1 → v18 順序逐版講，顯示碼修正回到 v10、332 審計回到 v12／v13，不再跳著出現。</p>
 
-<h4>v19 — 模式小窗文案白話重寫（本版）</h4>
+<h4>v19 — 模式小窗文案白話重寫</h4>
 <p>四個模式的問號小窗，全部改白話、分點講，不再一整段擠在一起。</p>
+
+<h4>v20 — 輸入排版修正（本版）</h4>
+<p>介音只有ㄧㄨㄩ三個，不再跟韻母分兩排，介音+韻母合併同一區。</p>
+<p>組字結果取消貼底浮動，改回緊貼輸入區下方正常排列，捲動時不再壓住或遮住聲調排；自由輸入頁籤同樣不被結果區壓縮。</p>
 
 </div></details>
 <dialog id="modeInfo"><h3 id="modeInfoTitle" style="margin:0 0 8px"></h3><div id="modeInfoBody" style="margin:0 0 14px"></div><button class="btn" id="modeInfoClose">關閉</button></dialog>
@@ -1403,7 +1410,7 @@ document.getElementById('modeTrue').onclick=()=>setMode('true');
 document.getElementById('size').oninput=e=>{size=+e.target.value;document.getElementById('sizeVal').textContent=size+'px';render();};
 document.getElementById('clearBtn').onclick=()=>{chars=[];render();};
 document.getElementById('backBtn').onclick=()=>{chars.pop();render();};
-function scrollToResult(){const r=document.getElementById('resultSection');r.scrollTop=0;}
+function scrollToResult(){document.getElementById('resultSection').scrollIntoView({block:'nearest',behavior:'smooth'});}
 document.getElementById('freeBtn').onclick=()=>{
   const t=document.getElementById('freeText').value.trim();
   if(t){chars=[...t].filter(c=>!/\s/.test(c));render();scrollToResult();}
@@ -1411,15 +1418,18 @@ document.getElementById('freeBtn').onclick=()=>{
 };
 document.getElementById('freeText').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('freeBtn').click();});
 // zhuyin pad
-const groups=[['聲母','ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ'],['介音','ㄧㄨㄩ'],['韻母','ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'],['聲調','ˊˇˋ˙']];
+const groups=[['聲母','ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ'],['介音+韻母','ㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'],['聲調','ˊˇˋ˙']];
 const pad=document.getElementById('pad'), zyInput=document.getElementById('zyInput'), cands=document.getElementById('cands');
 for(const [name,syms] of groups){
-  const g=document.createElement('div');g.className='grp';g.textContent=name;pad.appendChild(g);
+  const row=document.createElement('div');row.className='padGroup';
+  const g=document.createElement('div');g.className='grp';g.textContent=name;row.appendChild(g);
+  const btns=document.createElement('div');btns.className='padBtns';row.appendChild(btns);
   for(const s of syms){
     const b=document.createElement('button');b.textContent=s;
     b.onclick=()=>{zyInput.value+=s;showCands();};
-    pad.appendChild(b);
+    btns.appendChild(b);
   }
+  pad.appendChild(row);
 }
 let candMode='trad';
 document.getElementById('candTrad').onclick=e=>{candMode='trad';e.target.classList.add('on');document.getElementById('candSimp').classList.remove('on');showCands();};
